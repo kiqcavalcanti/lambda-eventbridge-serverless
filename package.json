@@ -1,0 +1,19 @@
+{
+  "name": "lambda-scheduler",
+  "version": "1.0.0",
+  "description": "Lambda function com EventBridge para execução agendada",
+  "main": "src/handlers/scheduledTask.js",
+  "scripts": {
+    "deploy:hmg": "serverless deploy --stage hmg",
+    "deploy:prod": "serverless deploy --stage prod",
+    "remove:hmg": "serverless remove --stage hmg",
+    "remove:prod": "serverless remove --stage prod"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-dotenv-plugin": "^6.0.0"
+  },
+  "keywords": ["serverless", "lambda", "eventbridge", "mysql", "scheduler"],
+  "license": "MIT"
+}

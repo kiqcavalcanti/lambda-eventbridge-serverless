@@ -1,0 +1,40 @@
+service: lambda-scheduler
+useDotenv: true
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  stage: ${opt:stage}
+  environment:
+    STAGE: ${self:provider.stage}
+    MYSQL_HOST: ${env:MYSQL_HOST}
+    MYSQL_PORT: ${env:MYSQL_PORT}
+    MYSQL_USER: ${env:MYSQL_USER}
+    MYSQL_PASSWORD: ${env:MYSQL_PASSWORD}
+    MYSQL_DATABASE: ${env:MYSQL_DATABASE}
+
+functions:
+  scheduledTask:
+    name: ${self:service}-${self:provider.stage}-scheduled-task
+    handler: handler.handler
+    timeout: 30
+    events:
+      - schedule:
+          rate: rate(5 minutes)
+          enabled: true
+          description: 'Executa a cada 5 minutos'
+
+plugins:
+  - serverless-dotenv-plugin
+
+custom:
+  dotenv:
+    path: .env.${opt:stage}
+    include:
+      - MYSQL_HOST
+      - MYSQL_PORT
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+      - MYSQL_DATABASE
